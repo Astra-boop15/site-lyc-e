@@ -1,0 +1,384 @@
+﻿/* =========================================================
+   COULEURS DU SITE
+   Les variables sont des noms auxquels on associe une valeur.
+   On les définit une fois ici, puis on les réutilise plus bas
+   avec var(--nom-de-la-variable).
+   ========================================================= */
+:root {
+  /* Couleur or : utilisée pour les accents et l'identité LuxImmo. */
+  --or: #c9a45c;
+
+  /* Fond général très sombre. */
+  --noir: #10100f;
+
+  /* Fond des cartes de biens et des contrôles de filtres. */
+  --panneau: #1b1a17;
+
+  /* Texte secondaire : descriptions et informations pratiques. */
+  --gris: #b7b2a7;
+
+  /* Couleur principale du texte. */
+  --blanc: #f7f4ed;
+}
+
+/* Inclut les bordures et marges intérieures dans les dimensions. */
+* {
+  box-sizing: border-box;
+}
+
+/* Défilement doux lorsque l'on clique sur un lien de navigation. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 20px;
+}
+
+/* Style général de toute la page. */
+body {
+  margin: 0;
+  background: var(--noir); /* var(--noir) reprend la valeur définie plus haut. */
+  color: var(--blanc); /* var(--blanc) reprend la couleur du texte principal. */
+  font-family: Arial, sans-serif;
+  line-height: 1.55;
+}
+
+/* Les liens héritent de leur couleur et n'ont pas de soulignement. */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Barre du haut avec le logo et les liens de navigation. */
+.header {
+  min-height: 78px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #ffffff20;
+}
+
+/* Apparence du logo LuxImmo. */
+.logo {
+  font: 26px Georgia, serif;
+  letter-spacing: 3px;
+}
+
+/* Colore la partie accentuée du logo en or. */
+.logo span {
+  color: var(--or); /* var(--or) insère ici la couleur #c9a45c. */
+}
+
+/* Liens de navigation dans l'en-tête. */
+nav {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  font-size: 13px;
+}
+
+/* Met les liens en or au survol de la souris. */
+nav a:hover,
+.detail:hover {
+  color: var(--or);
+}
+
+/* Bouton de navigation qui amène aux filtres. */
+.lien-filtre {
+  padding: 10px 16px;
+  border: 1px solid var(--or);
+  color: var(--or);
+}
+
+/* Grande bannière avec photo et texte d'accueil. */
+.hero {
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  padding: 70px 10%;
+  background:
+    linear-gradient(90deg, #090908e8, #09090820),
+    url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=85") center / cover;
+}
+
+/* Limite la largeur du texte dans la bannière. */
+.hero div {
+  max-width: 570px;
+}
+
+/* Petit texte doré en capitales au-dessus des titres. */
+.surtitre {
+  color: var(--or);
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+/* Grand titre principal de la page. */
+.hero h1 {
+  margin: 18px 0;
+  font: normal clamp(44px, 7vw, 76px) / 1.08 Georgia, serif;
+}
+
+/* Texte descriptif de la bannière. */
+.hero p {
+  max-width: 450px;
+  color: #e2ded5;
+}
+
+/* Bouton doré qui mène vers les annonces. */
+.bouton {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 13px 22px;
+  background: var(--or);
+  color: #111;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Zone titre de la liste de biens. */
+.titre-section {
+  text-align: center;
+  padding: 54px 20px 20px;
+}
+
+/* Titres avec une police élégante à empattements. */
+.titre-section h2,
+.contact h2 {
+  margin: 8px;
+  font: normal 38px Georgia, serif;
+}
+
+/* Descriptions sous les titres. */
+.titre-section p,
+.contact p {
+  color: var(--gris);
+}
+
+/* Conteneur des filtres de budget et de superficie. */
+.filtres {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 16px 6% 30px;
+}
+
+/* Chaque groupe contient un titre et plusieurs choix cliquables. */
+.filtre-groupe {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Titre de chaque groupe de filtres. */
+.filtre-groupe strong {
+  width: 100%;
+  color: var(--gris);
+  font-size: 12px;
+  font-weight: normal;
+}
+
+/* Cache les boutons radio natifs, dont les étiquettes restent cliquables. */
+.filtre-groupe input {
+  position: absolute;
+  opacity: 0;
+}
+
+/* Indique visuellement le focus clavier sur un choix de filtre. */
+.filtre-groupe input:focus + label {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+/* Apparence des choix de filtre et du lien de réinitialisation. */
+.filtre-groupe label,
+.reinitialiser {
+  padding: 9px 12px;
+  border: 1px solid #514a3c;
+  background: var(--panneau);
+  color: var(--gris);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* Met en évidence le choix actuellement sélectionné. */
+.filtre-groupe input:checked + label {
+  border-color: var(--or);
+  color: var(--or);
+}
+
+/* Couleur du lien de réinitialisation. */
+.reinitialiser {
+  color: var(--or);
+}
+
+/* Grille des annonces : trois colonnes sur grand écran. */
+.biens {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  padding: 10px 7% 78px;
+}
+
+/*
+  Filtres CSS : les boutons radio précèdent la grille des biens dans le HTML.
+  Le tilde (~) sélectionne la grille située après le bouton sélectionné.
+  Les annonces qui ne portent pas la classe correspondante sont masquées.
+*/
+#budget-2:checked ~ .biens .carte:not(.prix-2),
+#budget-5:checked ~ .biens .carte:not(.prix-5),
+#budget-plus:checked ~ .biens .carte:not(.prix-plus),
+#surface-150:checked ~ .biens .carte:not(.surface-150),
+#surface-250:checked ~ .biens .carte:not(.surface-250),
+#surface-600:checked ~ .biens .carte:not(.surface-600) {
+  display: none;
+}
+
+/* Fond et bordure de chaque fiche de bien. */
+.carte {
+  background: var(--panneau);
+  border: 1px solid #ffffff12;
+}
+
+/* Zone image de chaque fiche. */
+.photo {
+  height: 215px;
+  position: relative;
+}
+
+/* L'image remplit sa zone sans être déformée. */
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Étiquette de catégorie posée sur l'image. */
+.badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 6px 10px;
+  background: var(--or);
+  color: #14120d;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Espacement intérieur des informations de l'annonce. */
+.contenu {
+  padding: 18px;
+}
+
+/* Localisation du bien affichée en petites capitales dorées. */
+.lieu {
+  color: var(--or);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* Nom du bien. */
+.contenu h3 {
+  margin: 7px 0;
+  font: normal 22px Georgia, serif;
+}
+
+/* Superficie et nombre de pièces. */
+.infos {
+  color: var(--gris);
+  font-size: 12px;
+}
+
+/* Ligne du bas de la carte, avec prix et lien détail. */
+.bas-carte {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #ffffff20;
+}
+
+/* Prix affiché en doré et en police serif. */
+.prix {
+  color: var(--or);
+  font: 20px Georgia, serif;
+}
+
+/* Lien pour contacter l'agence au sujet du bien. */
+.detail {
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Bande de contact en bas de page. */
+.contact {
+  text-align: center;
+  padding: 60px 20px;
+  background: #191813;
+}
+
+/* Taille du titre de contact. */
+.contact h2 {
+  font-size: 34px;
+}
+
+/* Pied de page. */
+footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 22px 7%;
+  border-top: 1px solid #ffffff20;
+  color: var(--gris);
+  font-size: 12px;
+}
+
+/* Sur écran moyen, afficher deux colonnes de biens. */
+@media (max-width: 850px) {
+  .biens {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Sur téléphone, ajuster la navigation et passer les biens en une colonne. */
+@media (max-width: 600px) {
+  .header {
+    padding: 14px 5%;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .hero {
+    min-height: 420px;
+    padding: 50px 7%;
+  }
+
+  .biens {
+    grid-template-columns: 1fr;
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+
+  .photo {
+    height: 240px;
+  }
+
+  footer {
+    flex-direction: column;
+    gap: 5px;
+  }
+}
