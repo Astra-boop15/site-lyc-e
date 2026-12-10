@@ -1,17 +1,17 @@
-﻿/* =========================================================
+/* =========================================================
    COULEURS DU SITE
    Les variables sont des noms auxquels on associe une valeur.
-   On les définit une fois ici, puis on les réutilise plus bas
+   On les dfinit une fois ici, puis on les rutilise plus bas
    avec var(--nom-de-la-variable).
    ========================================================= */
 :root {
-  /* Couleur or : utilisée pour les accents et l'identité LuxImmo. */
+  /* Couleur or : utilise pour les accents et l'identit LuxImmo. */
   --or: #c9a45c;
 
-  /* Fond général très sombre. */
+  /* Fond gnral trs sombre. */
   --noir: #10100f;
 
-  /* Fond des cartes de biens et des contrôles de filtres. */
+  /* Fond des cartes de biens et des contrles de filtres. */
   --panneau: #1b1a17;
 
   /* Texte secondaire : descriptions et informations pratiques. */
@@ -21,27 +21,27 @@
   --blanc: #f7f4ed;
 }
 
-/* Inclut les bordures et marges intérieures dans les dimensions. */
+/* Inclut les bordures et marges intrieures dans les dimensions. */
 * {
   box-sizing: border-box;
 }
 
-/* Défilement doux lorsque l'on clique sur un lien de navigation. */
+/* Dfilement doux lorsque l'on clique sur un lien de navigation. */
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 20px;
 }
 
-/* Style général de toute la page. */
+/* Style gnral de toute la page. */
 body {
   margin: 0;
-  background: var(--noir); /* var(--noir) reprend la valeur définie plus haut. */
+  background: var(--noir); /* var(--noir) reprend la valeur dfinie plus haut. */
   color: var(--blanc); /* var(--blanc) reprend la couleur du texte principal. */
   font-family: Arial, sans-serif;
   line-height: 1.55;
 }
 
-/* Les liens héritent de leur couleur et n'ont pas de soulignement. */
+/* Les liens hritent de leur couleur et n'ont pas de soulignement. */
 a {
   color: inherit;
   text-decoration: none;
@@ -63,12 +63,12 @@ a {
   letter-spacing: 3px;
 }
 
-/* Colore la partie accentuée du logo en or. */
+/* Colore la partie accentue du logo en or. */
 .logo span {
-  color: var(--or); /* var(--or) insère ici la couleur #c9a45c. */
+  color: var(--or); /* var(--or) insre ici la couleur #c9a45c. */
 }
 
-/* Liens de navigation dans l'en-tête. */
+/* Liens de navigation dans l'en-tte. */
 nav {
   display: flex;
   align-items: center;
@@ -82,14 +82,14 @@ nav a:hover,
   color: var(--or);
 }
 
-/* Bouton de navigation qui amène aux filtres. */
+/* Bouton de navigation qui amne aux filtres. */
 .lien-filtre {
   padding: 10px 16px;
   border: 1px solid var(--or);
   color: var(--or);
 }
 
-/* Grande bannière avec photo et texte d'accueil. */
+/* Grande bannire avec photo et texte d'accueil. */
 .hero {
   min-height: 500px;
   display: flex;
@@ -100,12 +100,12 @@ nav a:hover,
     url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=85") center / cover;
 }
 
-/* Limite la largeur du texte dans la bannière. */
+/* Limite la largeur du texte dans la bannire. */
 .hero div {
   max-width: 570px;
 }
 
-/* Petit texte doré en capitales au-dessus des titres. */
+/* Petit texte dor en capitales au-dessus des titres. */
 .surtitre {
   color: var(--or);
   font-size: 11px;
@@ -119,13 +119,13 @@ nav a:hover,
   font: normal clamp(44px, 7vw, 76px) / 1.08 Georgia, serif;
 }
 
-/* Texte descriptif de la bannière. */
+/* Texte descriptif de la bannire. */
 .hero p {
   max-width: 450px;
   color: #e2ded5;
 }
 
-/* Bouton doré qui mène vers les annonces. */
+/* Bouton dor qui mne vers les annonces. */
 .bouton {
   display: inline-block;
   margin-top: 18px;
@@ -143,7 +143,7 @@ nav a:hover,
   padding: 54px 20px 20px;
 }
 
-/* Titres avec une police élégante à empattements. */
+/* Titres avec une police lgante  empattements. */
 .titre-section h2,
 .contact h2 {
   margin: 8px;
@@ -181,7 +181,7 @@ nav a:hover,
   font-weight: normal;
 }
 
-/* Cache les boutons radio natifs, dont les étiquettes restent cliquables. */
+/* Cache les boutons radio natifs, dont les tiquettes restent cliquables. */
 .filtre-groupe input {
   position: absolute;
   opacity: 0;
@@ -193,7 +193,7 @@ nav a:hover,
   outline-offset: 2px;
 }
 
-/* Apparence des choix de filtre et du lien de réinitialisation. */
+/* Apparence des choix de filtre et du lien de rinitialisation. */
 .filtre-groupe label,
 .reinitialiser {
   padding: 9px 12px;
@@ -204,18 +204,18 @@ nav a:hover,
   cursor: pointer;
 }
 
-/* Met en évidence le choix actuellement sélectionné. */
+/* Met en vidence le choix actuellement slectionn. */
 .filtre-groupe input:checked + label {
   border-color: var(--or);
   color: var(--or);
 }
 
-/* Couleur du lien de réinitialisation. */
+/* Couleur du lien de rinitialisation. */
 .reinitialiser {
   color: var(--or);
 }
 
-/* Grille des annonces : trois colonnes sur grand écran. */
+/* Grille des annonces : trois colonnes sur grand cran. */
 .biens {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -223,20 +223,21 @@ nav a:hover,
   padding: 10px 7% 78px;
 }
 
-/*
-  Filtres CSS : les boutons radio précèdent la grille des biens dans le HTML.
-  Le tilde (~) sélectionne la grille située après le bouton sélectionné.
-  Les annonces qui ne portent pas la classe correspondante sont masquées.
-*/
-#budget-2:checked ~ .biens .carte:not(.prix-2),
-#budget-5:checked ~ .biens .carte:not(.prix-5),
-#budget-plus:checked ~ .biens .carte:not(.prix-plus),
-#surface-150:checked ~ .biens .carte:not(.surface-150),
-#surface-250:checked ~ .biens .carte:not(.surface-250),
-#surface-600:checked ~ .biens .carte:not(.surface-600) {
+
+
+/* Les filtres radio contrlent les annonces places aprs eux dans le HTML. */
+/* Masque les annonces qui ne satisfont pas le choix de budget ou de superficie. */
+.filtres:has(#budget-2:checked) ~ #biens .carte:not(.prix-2),
+.filtres:has(#budget-5:checked) ~ #biens .carte:not(.prix-2):not(.prix-5),
+.filtres:has(#budget-plus:checked) ~ #biens .carte:not(.prix-plus),
+.filtres:has(#surface-150:checked) ~ #biens .carte.surface-aucune,
+.filtres:has(#surface-250:checked) ~ #biens .carte:not(.surface-250):not(.surface-600),
+.filtres:has(#surface-600:checked) ~ #biens .carte:not(.surface-600) {
   display: none;
 }
 
+/* Style du bouton de remise  zro. */
+a.reinitialiser { display: inline-block; }
 /* Fond et bordure de chaque fiche de bien. */
 .carte {
   background: var(--panneau);
@@ -249,14 +250,14 @@ nav a:hover,
   position: relative;
 }
 
-/* L'image remplit sa zone sans être déformée. */
+/* L'image remplit sa zone sans tre dforme. */
 .photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-/* Étiquette de catégorie posée sur l'image. */
+/* tiquette de catgorie pose sur l'image. */
 .badge {
   position: absolute;
   top: 14px;
@@ -269,12 +270,12 @@ nav a:hover,
   text-transform: uppercase;
 }
 
-/* Espacement intérieur des informations de l'annonce. */
+/* Espacement intrieur des informations de l'annonce. */
 .contenu {
   padding: 18px;
 }
 
-/* Localisation du bien affichée en petites capitales dorées. */
+/* Localisation du bien affiche en petites capitales dores. */
 .lieu {
   color: var(--or);
   font-size: 11px;
@@ -288,13 +289,13 @@ nav a:hover,
   font: normal 22px Georgia, serif;
 }
 
-/* Superficie et nombre de pièces. */
+/* Superficie et nombre de pices. */
 .infos {
   color: var(--gris);
   font-size: 12px;
 }
 
-/* Ligne du bas de la carte, avec prix et lien détail. */
+/* Ligne du bas de la carte, avec prix et lien dtail. */
 .bas-carte {
   display: flex;
   justify-content: space-between;
@@ -305,7 +306,7 @@ nav a:hover,
   border-top: 1px solid #ffffff20;
 }
 
-/* Prix affiché en doré et en police serif. */
+/* Prix affich en dor et en police serif. */
 .prix {
   color: var(--or);
   font: 20px Georgia, serif;
@@ -340,14 +341,14 @@ footer {
   font-size: 12px;
 }
 
-/* Sur écran moyen, afficher deux colonnes de biens. */
+/* Sur cran moyen, afficher deux colonnes de biens. */
 @media (max-width: 850px) {
   .biens {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-/* Sur téléphone, ajuster la navigation et passer les biens en une colonne. */
+/* Sur tlphone, ajuster la navigation et passer les biens en une colonne. */
 @media (max-width: 600px) {
   .header {
     padding: 14px 5%;
@@ -382,3 +383,6 @@ footer {
     gap: 5px;
   }
 }
+
+/* Cache une carte si elle porte l attribut HTML hidden. */
+.carte[hidden] { display: none; }

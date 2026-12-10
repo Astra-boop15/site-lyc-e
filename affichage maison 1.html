@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!-- Page de presentation et galerie photo d un bien immobilier. -->
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Photos de la Villa Les Roches Dorées à Saint-Tropez.">
+  <title>Villa Les Roches Dorées — LuxImmo</title>
+  <!-- Utilise la feuille de style generale du site. -->
+<link rel="stylesheet" href="style.css">
+  <!-- Styles specifiques a la mise en page de cette galerie. -->
+  <style>
+    .galerie-page { max-width: 1200px; margin: auto; padding: 38px 7% 78px; }
+    .retour-galerie { display: inline-block; margin-bottom: 24px; color: var(--or); font-size: 13px; }
+    .galerie-entete { margin-bottom: 26px; }
+    .galerie-entete h1 { margin: 8px 0; font: normal clamp(34px, 5vw, 56px) Georgia, serif; }
+    .galerie-entete p { color: var(--gris); }
+    .galerie-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .galerie-photos figure { margin: 0; overflow: hidden; background: var(--panneau); }
+    .galerie-photos img { display: block; width: 100%; height: 360px; object-fit: cover; transition: transform .35s ease; }
+    .galerie-photos figure:hover img { transform: scale(1.025); }
+    .galerie-photos figcaption { padding: 12px 15px; color: var(--gris); font-size: 13px; }
+    .galerie-prix { margin-top: 26px; color: var(--or); font: 24px Georgia, serif; }
+    @media (max-width: 650px) { .galerie-photos { grid-template-columns: 1fr; } .galerie-photos img { height: 280px; } .galerie-page { padding: 28px 6% 52px; } }
+      /* Les regles ci-dessus adaptent la galerie : largeur, images, texte et affichage mobile. */
+  </style>
+</head>
+<body>
+  <!-- En-tete avec les liens pour revenir a l accueil ou aux annonces. -->
+  <header class="header">
+    <a class="logo" href="code.html#accueil">LUX<span>IMMO</span></a>
+    <nav aria-label="Navigation principale"><a href="code.html#accueil">Accueil</a><a href="code.html#biens">Nos biens</a></nav>
+  </header>
+  <!-- Contenu principal : retour, photos, description et caracteristiques du bien. -->
+  <main class="galerie-page">
+    <a class="retour-galerie" href="code.html#biens">← Retour aux biens</a>
+    <div class="galerie-entete">
+      <div class="surtitre">Villa de prestige · Saint-Tropez</div>
+      <h1>Villa Les Roches Dorées</h1>
+      <p>Découvrez quelques espaces de cette villa contemporaine.</p>
+    </div>
+    <!-- Galerie : chaque figure contient une image et sa legende. -->
+    <section class="galerie-photos" aria-label="Photos de la Villa Les Roches Dorées">
+      <figure><img src="Projet202110070010jpeg_668d5cc79cb71.jpeg" alt="Cuisine et salle à manger contemporaines"><figcaption>Cuisine et salle à manger</figcaption></figure>
+      <figure><img src="Projet202110070014jpeg_668d5cc992669.jpeg" alt="Salle à manger avec bibliothèque murale en bois"><figcaption>Salle à manger et bibliothèque</figcaption></figure>
+      <figure><img src="Projet202110070015jpeg_668d5cd023fcb.jpeg" alt="Entrée avec claustra et décoration contemporaine"><figcaption>Entrée de la villa</figcaption></figure>
+      <figure><img src="Projet202110070018jpeg_668d5ccd300f2.jpeg" alt="Salon lumineux avec grandes baies vitrées"><figcaption>Salon lumineux</figcaption></figure>
+    </section>
+    <p class="galerie-prix">4 800 000 € · 420 m² · 8 pièces</p>
+  </main>
+  <!-- Pied de page du site. -->
+  <footer><span>© 2026 LuxImmo — Immobilier d'exception</span><span>Excellence · Exclusivité · Élégance</span></footer>
+</body>
+</html>

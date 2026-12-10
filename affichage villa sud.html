@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!-- Page de presentation et galerie photo d un bien immobilier. -->
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Villa de luxe dans le sud de la France, avec vue sur la Méditerranée.">
+  <title>Villa Les Pins Bleus — LuxImmo</title>
+  <!-- Utilise la feuille de style generale du site. -->
+<link rel="stylesheet" href="style.css">
+  <!-- Styles specifiques a la mise en page de cette galerie. -->
+  <style>
+    .galerie-villa { max-width: 1200px; margin: auto; padding: 38px 7% 78px; }
+    .galerie-villa h1 { margin: 8px 0; font: normal clamp(34px, 5vw, 56px) Georgia, serif; }
+    .galerie-villa .intro, .galerie-villa figcaption { color: var(--gris); }
+    .galerie-villa .retour { display: inline-block; margin-bottom: 24px; color: var(--or); font-size: 13px; }
+    .photos-villa { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
+    .photos-villa figure { margin: 0; overflow: hidden; background: var(--panneau); }
+    .photos-villa img { display: block; width: 100%; height: 340px; object-fit: cover; }
+    .photos-villa figcaption { padding: 12px 15px; font-size: 13px; }
+    .prix-villa { margin-top: 26px; color: var(--or); font: 24px Georgia, serif; }
+    @media (max-width: 650px) { .photos-villa { grid-template-columns: 1fr; } .photos-villa img { height: 280px; } .galerie-villa { padding: 28px 6% 52px; } }
+      /* Les regles ci-dessus adaptent la galerie : largeur, images, texte et affichage mobile. */
+  </style>
+</head>
+<body>
+  <!-- En-tete avec les liens pour revenir a l accueil ou aux annonces. -->
+  <header class="header"><a class="logo" href="code.html#accueil">LUX<span>IMMO</span></a><nav aria-label="Navigation principale"><a href="code.html#accueil">Accueil</a><a href="code.html#biens">Nos biens</a></nav></header>
+  <!-- Contenu principal : retour, photos, description et caracteristiques du bien. -->
+  <main class="galerie-villa">
+    <a class="retour" href="code.html#biens">← Retour aux biens</a>
+    <div class="surtitre">Villa de luxe · Sud de la France</div>
+    <h1>Villa Les Pins Bleus</h1>
+    <p class="intro">Une propriété d’exception avec piscine et vue sur la Méditerranée.</p>
+    <!-- Galerie : chaque figure contient une image et sa legende. -->
+    <section class="photos-villa" aria-label="Photos de la villa">
+      <figure><img src="5fa456d0b5c9433e925baff94eee5724png_6a3a49212865a.png" alt="Salon ouvert sur la mer"><figcaption>Salon et vue mer</figcaption></figure>
+      <figure><img src="1B43F01980624934895FC05F4582BFAFpng_6accf53de50c3.png" alt="Vue sur la mer depuis la propriété"><figcaption>Vue panoramique sur la Méditerranée</figcaption></figure>
+      <figure><img src="74A96B0BCF0F4F98AD110AE0304431DApng_6accf53ee3575.png" alt="Villa avec jardin et piscine"><figcaption>La villa et son jardin</figcaption></figure>
+      <figure><img src="9382887B0B3A49D59106694074F5E25Cpng_6accf53fd0e2a.png" alt="Piscine extérieure avec vue sur la mer"><figcaption>Piscine avec vue mer</figcaption></figure>
+      <figure><img src="c551dd0bfada4a1c9d85134410b50783png_6a3a48e64a4a7.png" alt="Façade de la villa entourée de végétation"><figcaption>Façade et jardin méditerranéen</figcaption></figure>
+      <figure><img src="ef143666186840c59f9b5184c645689epng_6a3a48e85a4a4.png" alt="Séjour lumineux ouvert sur la terrasse"><figcaption>Séjour lumineux</figcaption></figure>
+    </section>
+    <p class="prix-villa">33 000 000 € · 1 200 m²</p>
+    <a class="bouton" href="mailto:contact@luximmo.fr?subject=Villa%20Les%20Pins%20Bleus">Demander des informations</a>
+  </main>
+  <!-- Pied de page du site. -->
+  <footer><span>© 2026 LuxImmo — Immobilier d'exception</span><span>Excellence · Exclusivité · Élégance</span></footer>
+</body>
+</html>
